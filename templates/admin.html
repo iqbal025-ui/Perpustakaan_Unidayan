@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block isi %}
+<h3>Pengembalian Buku</h3>
+<table>
+  <tr><th>Anggota</th><th>Buku</th><th>Jatuh tempo</th><th>Denda</th><th></th></tr>
+  {% for p in data %}
+  <tr><td>{{ p.nama }}</td><td>{{ p.judul }}</td><td>{{ p.jatuh_tempo }}</td><td>{{ denda(p.jatuh_tempo)|rp }}</td>
+    <td><form class="satu" method="post" action="/admin/kembali/{{ p.id_detail }}">
+      {% if denda(p.jatuh_tempo) %}<label><input type="checkbox" name="lunas"> denda dibayar</label>{% endif %}
+      <button>Kembalikan</button></form></td></tr>
+  {% else %}<tr><td colspan="5">Tidak ada buku yang dipinjam.</td></tr>{% endfor %}
+</table>
+{% endblock %}

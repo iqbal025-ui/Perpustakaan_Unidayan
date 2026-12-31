@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block isi %}
+<h3>Pinjaman Saya</h3>
+<table>
+  <tr><th>Buku</th><th>Dipinjam</th><th>Jatuh tempo</th><th>Dikembalikan</th><th>Denda</th></tr>
+  {% for p in data %}
+  <tr><td>{{ p.judul }}</td><td>{{ p.tanggal_pinjam }}</td><td>{{ p.jatuh_tempo }}</td><td>{{ p.tanggal_kembali or 'Belum' }}</td><td>{{ p.denda|rp }}</td></tr>
+  {% else %}<tr><td colspan="5">Belum ada pinjaman.</td></tr>{% endfor %}
+</table>
+{% endblock %}

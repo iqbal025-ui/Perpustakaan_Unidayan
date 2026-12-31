@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block isi %}
+<h3>Kelola Data Anggota</h3>
+<p>Anggota baru mendaftar lewat halaman login.</p>
+{% for r in anggota %}
+<form method="post"><input type="hidden" name="id" value="{{ r.id_anggota }}"><input name="nama" value="{{ r.nama }}" required><input name="alamat" value="{{ r.alamat }}" required><button>Ubah</button></form>
+<form class="satu" method="post" action="/admin/hapus/anggota/{{ r.id_anggota }}"><button>Hapus</button></form><hr>
+{% else %}<p>Belum ada anggota.</p>{% endfor %}
+{% endblock %}

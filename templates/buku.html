@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block isi %}
+<h3>Cari Buku</h3>
+<form><input name="q" placeholder="Judul atau penulis" value="{{ request.args.get('q', '') }}"><button>Cari</button></form>
+<table>
+  <tr><th>Judul</th><th>Penulis</th><th>Stok</th><th></th></tr>
+  {% for b in buku %}
+  <tr><td>{{ b.judul }}</td><td>{{ b.penulis }}</td><td>{{ b.stok }}</td>
+    <td>{% if b.stok > 0 %}<form class="satu" method="post" action="/pinjam/{{ b.id_buku }}"><button>Pinjam</button></form>{% else %}Habis{% endif %}</td></tr>
+  {% else %}<tr><td colspan="4">Buku tidak ditemukan.</td></tr>{% endfor %}
+</table>
+{% endblock %}

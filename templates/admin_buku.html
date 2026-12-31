@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block isi %}
+<h3>Kelola Data Buku</h3>
+{% for r in buku %}
+<form method="post"><input type="hidden" name="id" value="{{ r.id_buku }}"><input name="judul" value="{{ r.judul }}" required><input name="penulis" value="{{ r.penulis }}" required><input name="stok" type="number" min="0" value="{{ r.stok }}" required><button>Ubah</button></form>
+<form class="satu" method="post" action="/admin/hapus/buku/{{ r.id_buku }}"><button>Hapus</button></form><hr>
+{% endfor %}
+<h3>Tambah Buku</h3>
+<form method="post">
+  <input name="judul" placeholder="Judul" required><input name="penulis" placeholder="Penulis" required>
+  <input name="stok" type="number" min="0" placeholder="Stok" required><button>Simpan</button>
+</form>
+{% endblock %}

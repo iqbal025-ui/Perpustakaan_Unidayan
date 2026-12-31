@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block isi %}
+<h3>Laporan Peminjaman</h3>
+<form method="get">
+  <label>Dari</label><input type="date" name="dari" value="{{ request.args.get('dari', '') }}">
+  <label>Sampai</label><input type="date" name="sampai" value="{{ request.args.get('sampai', '') }}">
+  <button>Hasilkan Laporan</button>
+</form>
+<p>Total pinjam: <b>{{ data|length }}</b> | Total denda: <b>{{ total|rp }}</b></p>
+<table>
+  <tr><th>Tanggal</th><th>Anggota</th><th>Buku</th><th>Denda</th></tr>
+  {% for p in data %}<tr><td>{{ p.tanggal_pinjam }}</td><td>{{ p.nama }}</td><td>{{ p.judul }}</td><td>{{ p.denda|rp }}</td></tr>
+  {% else %}<tr><td colspan="4">Tidak ada data.</td></tr>{% endfor %}
+</table>
+{% endblock %}

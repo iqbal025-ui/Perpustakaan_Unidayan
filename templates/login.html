@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block isi %}
+<h3>Login</h3>
+<form method="post">
+  <label>Username</label><input name="username" required>
+  <label>Kata sandi</label><input name="password" type="password" required>
+  <button>Login</button>
+</form>
+<p>Belum punya akun? <a href="/daftar">Daftar anggota</a></p>
+{% endblock %}
